@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+
+<script>
+
+// New XMLHttpRequest object create kiya
+const xhr = new XMLHttpRequest()
+
+// API request ko initialize kiya using GET method
+xhr.open('GET', 'https://api.github.com/users/hiteshchoudhary')
+
+// Jab bhi request ki state change hogi ye function chalega
+xhr.onreadystatechange = function () {
+
+    // Current readyState console me print hogi
+    console.log(xhr.readyState)
+
+    // Agar response complete aa gaya ho
+    if (xhr.readyState == 4) {
+
+        // JSON string ko JavaScript object me convert kiya
+        const data = JSON.parse(this.responseText)
+
+        // Data ka type check kiya
+        console.log(typeof data)
+
+        // Followers property access kari
+        console.log(data.photo)
+    }
+}
+
+// Request ko server par bheja
+xhr.send()
+
+</script>
+</html>

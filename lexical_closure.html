@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: #313131;">
+    <div id="orange">
+        <button>
+            magic hai
+        </button>
+    </div>
+</body>
+<script>
+    function init(){
+        let name="abhinav";
+        function displayNAme(){
+            console.log(name)
+        }
+        displayNAme()
+    }
+    init();
+
+
+    //closure
+
+
+    function mk(){
+        const name="moj";
+        function dp(){
+            console.log(name)
+        }
+        return dp//function ka refernce he pass kar diya,pura lexical scope jaa rha ha 
+    }
+
+    const myfun=mk()
+    myfun()
+
+
+    function clickhandler(color){
+       // document.body.style.backgroundColor=`${color}`
+
+   return    function(){
+        document.body.style.backgroundColor=`${color}`
+       }
+    }
+    document.getElementById(`orange`).onclick=clickhandler("orange")
+    </script>
+</html>

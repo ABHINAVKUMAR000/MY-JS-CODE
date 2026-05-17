@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button>
+    button
+    </button>
+</body>
+
+<script>
+
+
+// class banayi
+class react{
+
+    // constructor object create hote hi automatically call hota hai
+    constructor(){
+
+        // current object me properties add ki
+        this.libraby = "react"
+
+        // server url
+        this.server = "https://localhost:3000"
+
+
+        // button select kiya
+        // click event lagaya
+        // bind(this) use kiya taki handleclick ke andar
+        // this current object ko point kare
+        document
+        .querySelector('button')
+        .addEventListener(
+            'click',
+            this.handleclick.bind(this)
+        )
+    }
+
+
+    // method
+    handleclick(){
+
+        // button click hone par chalega
+        console.log("button click")
+
+
+        // current object ka server print karega
+        console.log(this.server)
+
+    }
+}
+
+
+// object create kiya
+const app = new react()
+
+
+</script>
